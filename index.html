@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="bn-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Treat diba?</title>
+<meta name="claude:search" content="A funny Banglish prank page asking “Treat diba?” where the “Na” button runs away and the “Ha” button grows. Bright yellow, playful, one screen.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#ffd43b;--ink:#26185f;--yes:#e8336d;--on:#fff;--no:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#26185f;--ink:#ffd43b;--no:#3b2a85}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#26185f;--ink:#ffd43b;--no:#3b2a85}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Baloo 2',system-ui,sans-serif;display:grid;place-items:center;text-align:center;overflow:hidden}
+main{padding:20px}
+h1{font-size:clamp(3rem,13vw,6rem);line-height:1.1;margin:0}
+p{font-size:1.3rem;min-height:4rem}
+button{font:800 1.4rem 'Baloo 2',system-ui,sans-serif;border:3px solid var(--ink);border-radius:99px;padding:8px 30px;cursor:pointer;margin:8px}
+#yes{background:var(--yes);color:var(--on)}
+#no{background:var(--no);color:var(--ink);transition:left .2s,top .2s}
+</style>
+</head>
+<body>
+<main>
+<h1 id="q">Treat diba?</h1>
+<p id="msg" aria-live="polite">Bhebe chinte uttor dao 😌</p>
+<button id="yes">Ha</button>
+<button id="no">Na</button>
+</main>
+<footer style="position:fixed;right:14px;bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));font-weight:800;font-size:1.3rem;text-align:right;pointer-events:none">Made by Rijon<br>(Rajshahi College, Marketing 24-25)</footer>
+<script>
+document.body.style.userSelect=document.body.style.webkitUserSelect='none';
+['contextmenu','copy','dragstart'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='f12'||((e.ctrlKey||e.metaKey)&&['u','s','c'].includes(k)))e.preventDefault();});
+const $=id=>document.getElementById(id),yes=$('yes'),no=$('no'),msg=$('msg');
+const lines=['Ore baba, dhorte parla na!','Eto kiptami keno?','“Ha” button ta dekho, koto shundor','Bondhutto ki tahole mittha?','Hat byatha hoye jabe kintu','Man ijjot er bepar, raji hoye jao'];
+let n=0,done=false;
+function run(e){
+  e.preventDefault();
+  if(done)return;
+  const w=no.offsetWidth,h=no.offsetHeight;
+  no.style.position='fixed';
+  no.style.left=10+Math.random()*(innerWidth-w-20)+'px';
+  no.style.top=60+Math.random()*(innerHeight-h-120)+'px';
+  msg.textContent=lines[n++%lines.length];
+  yes.style.fontSize=Math.min(1.4+n*.25,4)+'rem';
+}
+no.addEventListener('pointerenter',run);
+no.addEventListener('pointerdown',run);
+no.addEventListener('click',run);
+yes.onclick=()=>{
+  done=true;
+  $('q').textContent='Yesss! 🎉';
+  msg.textContent='Kotha final. Ebar kacchi kokhon khawaba?';
+  yes.remove();no.remove();
+};
+</script>
+</body>
+</html>
